@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-archetype="precision-saas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle of the Laws | Cosmic Physics Tournament Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="billboard-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <h1 class="brand-title">Battle of the Laws</h1>
+        <p class="brand-specs">50 AU Arena &middot; 2.97&times;10<sup>40</sup> J (10,000 EP)</p>
+      </div>
+
+      <nav class="header-nav" aria-label="Tournament sections">
+        <a class="nav-link" href="#champion-spotlight">Champion</a>
+        <a class="nav-link" href="#grand-final-motion">Grand Final Motion</a>
+        <a class="nav-link" href="#white-void-arena">White-Void Arena</a>
+        <a class="nav-link" href="#knockout-bracket">Knockout Bracket</a>
+        <a class="nav-link" href="#preliminary-royale">Preliminary Grid</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="seed-readout" id="seedReadout" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Seed #<span id="seedValue">------</span> &middot; <span id="conservationBadge">Conserved</span></span>
+        </div>
+        <button type="button" class="poly-btn poly-btn-primary" id="runNewSimBtn">
+          Run New Simulation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="appRoot" data-state="ready">
+    <!-- Champion Spotlight Billboard -->
+    <section id="champion-spotlight" aria-labelledby="championSectionHeading">
+      <h2 id="championSectionHeading" class="section-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Ultimate Tournament Champion</h2>
+      <div class="champion-billboard" id="championBillboard"></div>
+      <div class="telemetry-strip" id="telemetryStrip" aria-label="Simulation physics summary"></div>
+    </section>
+
+    <!-- Grand Final Motion Graphic Theater (Seed #202612, 60fps Rec.709) -->
+    <section id="grand-final-motion" aria-labelledby="motionHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="motionHeading" class="section-title">Grand Final Motion: Einstein vs Maxwell</h2>
+          <p class="section-subtitle">
+            Cinematic 60fps White-Void telemetry sequence reconstructing all 13 turns of Seed #202612 (#1 Albert Einstein vs #3 James Clerk Maxwell) with live phase navigation and synchronized physics HUD.
+          </p>
+        </div>
+        <div class="motion-head-actions">
+          <span class="poly-mono" style="font-size:0.76rem;color:var(--poly-ink-secondary);">1920&times;1080 &middot; 60 FPS &middot; 38.0s</span>
+          <a class="poly-btn" href="motion/out/grand_final_seed_202612.mp4" download="Battle_of_the_Laws_Grand_Final_Seed_202612_60fps.mp4">Download MP4</a>
+        </div>
+      </div>
+
+      <div class="motion-shell">
+        <div class="motion-stage">
+          <div class="motion-video-frame">
+            <video
+              id="grandFinalVideo"
+              class="motion-video"
+              src="motion/out/grand_final_seed_202612.mp4"
+              poster="motion/out/still_f1_faceoff.png"
+              preload="metadata"
+              playsinline
+              aria-label="Battle of the Laws Grand Final 60fps motion graphic video: Albert Einstein versus James Clerk Maxwell"
+            ></video>
+          </div>
+
+          <div class="motion-controls">
+            <div class="motion-transport">
+              <button type="button" class="stage-btn motion-play-btn" id="motionPlayBtn" aria-pressed="false">Play</button>
+              <button type="button" class="stage-btn" id="motionReplayBtn">Replay</button>
+              <button type="button" class="stage-btn" id="motionMuteBtn" aria-pressed="false">Audio On</button>
+              <span class="poly-mono motion-timecode" id="motionTimecode">00:00.0 / 00:38.0</span>
+            </div>
+
+            <div class="motion-scrubber-wrap">
+              <input
+                type="range"
+                id="motionSeekRange"
+                class="void-range"
+                min="0"
+                max="38"
+                step="0.05"
+                value="0"
+                aria-label="Grand Final Motion timeline position in seconds"
+              >
+            </div>
+          </div>
+
+          <div class="motion-phases" role="group" aria-label="Jump to Grand Final phase">
+            <button type="button" class="phase-jump-btn" data-phase-start="0" data-phase-end="5.5" aria-pressed="true">
+              <span class="phase-time">0:00</span>
+              <span class="phase-name">Intro &amp; Face-Off (16.25 AU)</span>
+            </button>
+            <button type="button" class="phase-jump-btn" data-phase-start="5.5" data-phase-end="17.5" aria-pressed="false">
+              <span class="phase-time">0:05</span>
+              <span class="phase-name">Adu Light-Cone (Turn 1-5)</span>
+            </button>
+            <button type="button" class="phase-jump-btn" data-phase-start="17.5" data-phase-end="28.5" aria-pressed="false">
+              <span class="phase-time">0:17</span>
+              <span class="phase-name">Titik Balik Efisiensi (Turn 6-12)</span>
+            </button>
+            <button type="button" class="phase-jump-btn" data-phase-start="28.5" data-phase-end="38" aria-pressed="false">
+              <span class="phase-time">0:28</span>
+              <span class="phase-name">Finisher &amp; Champion (Turn 13)</span>
+            </button>
+          </div>
+
+          <div class="motion-telemetry-sync" id="motionTelemetrySync" aria-live="polite">
+            <div class="sync-cell">
+              <span class="sync-label">ACTIVE SEQUENCE</span>
+              <span class="sync-val" id="syncTurnVal">Pre-Clash &middot; 16.25 AU</span>
+            </div>
+            <div class="sync-cell">
+              <span class="sync-label">#1 EINSTEIN EP</span>
+              <span class="sync-val" id="syncEinsteinVal">10,000 EP</span>
+            </div>
+            <div class="sync-cell">
+              <span class="sync-label">#3 MAXWELL EP</span>
+              <span class="sync-val sync-copper" id="syncMaxwellVal">10,000 EP</span>
+            </div>
+            <div class="sync-cell">
+              <span class="sync-label">PHYSICS EVENT</span>
+              <span class="sync-val" id="syncEventVal">Mercury Budget Locked (2.97&times;10<sup>40</sup> J)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent White-Void Arena Visualizer -->
+    <section id="white-void-arena" aria-labelledby="arenaHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="arenaHeading" class="section-title">Persistent White-Void Arena Aftermath</h2>
+          <p class="section-subtitle">
+            Cumulative physical distortions carved onto a sterile white Solar System manifold. Scrub across stages or hover and click any anomaly to inspect its formula and energy release.
+          </p>
+        </div>
+        <div class="poly-mono" id="scarCountReadout" style="font-size:0.78rem;color:var(--poly-ink-secondary);">
+          0 anomalies displayed
+        </div>
+      </div>
+
+      <div class="arena-shell">
+        <div class="white-void-stage">
+          <div class="void-toolbar">
+            <div class="stage-buttons" role="group" aria-label="Arena aftermath timeline stages">
+              <button type="button" class="stage-btn" data-stage="0" aria-pressed="false">Pristine Void</button>
+              <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">Post-Preliminary</button>
+              <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">Post-Quarter-Finals</button>
+              <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">Post-Semi-Finals</button>
+              <button type="button" class="stage-btn" data-stage="4" aria-pressed="true">Grand Final Aftermath</button>
+            </div>
+
+            <div class="void-controls-right">
+              <label for="voidClanFilter" style="font-family:var(--poly-font-mono);font-size:0.74rem;color:#334155;">Clan:</label>
+              <select id="voidClanFilter" class="void-select" aria-label="Filter arena scars by clan">
+                <option value="all">All 5 Clans</option>
+                <option value="gravity">Cosmic &amp; Gravity</option>
+                <option value="quantum">Quantum &amp; Particles</option>
+                <option value="em">Electromagnetism &amp; Light</option>
+                <option value="thermo">Thermodynamics &amp; Entropy</option>
+                <option value="math">Math &amp; Fundamental Reality</option>
+              </select>
+
+              <label class="void-checkbox-label" for="voidCumulativeToggle">
+                <input type="checkbox" id="voidCumulativeToggle" checked>
+                <span>Cumulative Scars</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="void-scrubber-bar">
+            <label class="scrubber-label" for="arenaTimelineRange" id="timelineStageLabel">Grand Final &amp; Champion Aftermath</label>
+            <input type="range" id="arenaTimelineRange" class="void-range" min="0" max="4" step="1" value="4" aria-label="Arena aftermath stage timeline">
+            <select id="scarQuickSelect" class="void-select" aria-label="Jump to recorded anomaly">
+              <option value="">Inspect anomaly...</option>
+            </select>
+          </div>
+
+          <div class="void-canvas-frame">
+            <canvas id="whiteVoidCanvas" aria-label="Persistent White Void Solar System Arena Aftermath Canvas"></canvas>
+            <div class="scar-tooltip" id="scarTooltip" role="status" aria-live="polite" data-visible="false" data-pinned="false"></div>
+          </div>
+
+          <div class="void-legend-bar">
+            <div class="legend-items">
+              <span class="legend-item"><span class="legend-swatch" style="background:#111318;"></span>Gravity: Lensing &amp; Warped Grid</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0284c7;"></span>Quantum: Ripples &amp; Void Glitches</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#c2410c;"></span>EM: Arc-Scorch &amp; Prism Rings</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span>Thermo: Ash Decay &amp; Frost</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#047857;"></span>Math: Fractures &amp; Grid Folds</span>
+            </div>
+            <span class="poly-mono" style="font-size:0.71rem;color:#475569;">Click any scar to pin telemetry</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Interactive Knockout Bracket -->
+    <section id="knockout-bracket" aria-labelledby="bracketHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="bracketHeading" class="section-title">Knockout Bracket</h2>
+          <p class="section-subtitle">
+            Top 8 survivors reset to full Mercury energy (10,000 EP) for each 1v1 duel. Click any match card to inspect the turn-by-turn physics equations and exploited loopholes.
+          </p>
+        </div>
+      </div>
+
+      <div class="bracket-scroll">
+        <div class="bracket-grid" id="bracketGrid" aria-label="World Cup 1v1 Knockout Tournament Tree"></div>
+      </div>
+    </section>
+
+    <!-- Stage 1: Preliminary Battle Royale Grid -->
+    <section id="preliminary-royale" aria-labelledby="prelimHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="prelimHeading" class="section-title">Preliminary Battle Royale</h2>
+          <p class="section-subtitle">
+            All 25 scientists deploy simultaneously across randomized Solar System orbits. Every fighter holds a balanced 310-point stat budget and 10,000 EP until 8 survivors remain.
+          </p>
+        </div>
+        <div class="poly-mono" id="prelimTickBadge" style="font-size:0.78rem;color:var(--poly-ink-secondary);">
+          Resolved in 0 ticks
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter scientists">
+        <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All 25</button>
+        <button type="button" class="filter-tab" data-filter="qualified" aria-pressed="false">Top 8 Qualified</button>
+        <button type="button" class="filter-tab" data-filter="gravity" aria-pressed="false">Cosmic &amp; Gravity</button>
+        <button type="button" class="filter-tab" data-filter="quantum" aria-pressed="false">Quantum &amp; Particles</button>
+        <button type="button" class="filter-tab" data-filter="em" aria-pressed="false">EM &amp; Light</button>
+        <button type="button" class="filter-tab" data-filter="thermo" aria-pressed="false">Thermodynamics</button>
+        <button type="button" class="filter-tab" data-filter="math" aria-pressed="false">Math &amp; Reality</button>
+      </div>
+
+      <div class="roster-grid" id="rosterGrid"></div>
+
+      <div class="reference-grid">
+        <div class="data-panel">
+          <h3 class="panel-heading">Preliminary Elimination Log</h3>
+          <div class="elim-log-list" id="prelimElimList"></div>
+        </div>
+        <div class="data-panel">
+          <h3 class="panel-heading">Zero-Sum Clan Counter Matrix</h3>
+          <div class="table-wrap" id="clanMatrixWrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Battle of the Laws &middot; Local Closed-Arena Physics Sandbox (First &amp; Second Law Enforced)</span>
+      <span>Historical Portraits via Wikimedia / Wikipedia Action API &middot; Fallback Monograms Enabled</span>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog for 1v1 Combat Math & Loophole Inspection -->
+  <dialog id="matchModal" class="match-dialog" closedby="any" aria-labelledby="matchModalTitle">
+    <div class="dialog-header">
+      <div>
+        <h2 id="matchModalTitle" class="dialog-title">Match Physics Telemetry</h2>
+        <div id="matchModalSub" class="poly-mono" style="font-size:0.74rem;color:var(--poly-ink-muted);"></div>
+      </div>
+      <button type="button" class="poly-btn" id="closeMatchModalBtn" aria-label="Close match dialog">Close</button>
+    </div>
+    <div class="dialog-body" id="matchModalBody"></div>
+  </dialog>
+
+  <script src="engine/scientists.js"></script>
+  <script src="engine/physics.js"></script>
+  <script src="engine/tournament.js"></script>
+  <script src="portraits/wikiPortraits.js"></script>
+  <script src="arena/whiteVoidCanvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

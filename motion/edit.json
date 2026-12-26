@@ -1,0 +1,60 @@
+{
+  "title": "Battle of the Laws - Grand Final (Seed #202612)",
+  "matchup": "#1 Albert Einstein vs #3 James Clerk Maxwell",
+  "seed": 202612,
+  "size": [1920, 1080],
+  "fps": 60,
+  "duration_sec": 38.0,
+  "total_frames": 2280,
+  "dials": {
+    "MEDIUM_MIX": "2D editorial Skia typography + archival portraits + warped spacetime telemetry canvas",
+    "TONE_RHYTHM": "Scientific precision, escalating tempo T1-T12, slow-motion Turn 13 finisher",
+    "TRANSITION_STYLE": "Motivated spatial handoff + logarithmic zoom + architectural curtain reveal",
+    "SCOPE_BUDGET": "38s 60fps Rec.709 H.264 + synthesized physics foley audio"
+  },
+  "phases": [
+    {
+      "id": "phase_1_intro",
+      "label": "Fase 1: Intro & Face-Off",
+      "start": 0.0,
+      "end": 5.5,
+      "summary": "White-Void coordinate manifold draw-in, Grand Final title, Einstein vs Maxwell archival profile plates (10,000 EP each), and 16.25 AU separation scale."
+    },
+    {
+      "id": "phase_2_lightcone",
+      "label": "Fase 2: Eskalasi & Adu Light-Cone (Turn 1-5)",
+      "start": 5.5,
+      "end": 17.5,
+      "summary": "Gravitational lensing pulses vs electromagnetic Poynting vectors across 16.25-17.98 AU. Turn 3 & Turn 4 highlight Relativistic Light-Cone Preemption (t_lag 8,200-8,971 s)."
+    },
+    {
+      "id": "phase_3_turning_point",
+      "label": "Fase 3: Titik Balik Efisiensi (Turn 6-12)",
+      "start": 17.5,
+      "end": 28.5,
+      "summary": "Turn 6 spotlight on Maxwell's +12% EM coupling advantage (3,361 vs 2,781 EP), followed by fast Turn 7-12 montage accumulating permanent White-Void scars up to 20.37 AU (119 vs 678 EP)."
+    },
+    {
+      "id": "phase_4_finisher",
+      "label": "Fase 4: Finisher & Champion Card (Turn 13)",
+      "start": 28.5,
+      "end": 38.0,
+      "summary": "Slow-motion Turn 13 at 19.29 AU with t_lag = 9,624 s (+32% effective flux), 144 EP decisive vector impact shattering Einstein's curved grid to 0 EP, resolving into Maxwell's Champion Card (418 EP / 1.24e39 J, 0 conservation violations)."
+    }
+  ],
+  "turns": [
+    { "turn": 1, "start": 5.5, "end": 7.7, "r": 16.25, "e0": 10000, "e1": 8214, "edmg": 266, "m0": 10000, "m1": 8448, "mdmg": 317, "eloop": null, "mloop": null, "tlag": 8108 },
+    { "turn": 2, "start": 7.7, "end": 9.9, "r": 16.54, "e0": 8214, "e1": 6660, "edmg": 175, "m0": 8448, "m1": 7028, "mdmg": 352, "eloop": null, "mloop": null, "tlag": 8253 },
+    { "turn": 3, "start": 9.9, "end": 12.6, "r": 17.98, "e0": 6660, "e1": 5448, "edmg": 325, "m0": 7028, "m1": 5683, "mdmg": 198, "eloop": "Relativistic Light-Cone Preemption", "mloop": null, "tlag": 8971 },
+    { "turn": 4, "start": 12.6, "end": 15.5, "r": 16.43, "e0": 5448, "e1": 4342, "edmg": 174, "m0": 5683, "m1": 4664, "mdmg": 315, "eloop": "Relativistic Light-Cone Preemption", "mloop": "Relativistic Light-Cone Preemption", "tlag": 8200 },
+    { "turn": 5, "start": 15.5, "end": 17.5, "r": 17.65, "e0": 4342, "e1": 3583, "edmg": 90, "m0": 4664, "m1": 3967, "mdmg": 168, "eloop": null, "mloop": null, "tlag": 8808 },
+    { "turn": 6, "start": 17.5, "end": 21.3, "r": 18.92, "e0": 3583, "e1": 2781, "edmg": 56, "m0": 3967, "m1": 3361, "mdmg": 254, "eloop": null, "mloop": "Relativistic Light-Cone Preemption", "tlag": 9443, "spotlight": "turning_point" },
+    { "turn": 7, "start": 21.3, "end": 22.5, "r": 19.03, "e0": 2781, "e1": 2207, "edmg": 78, "m0": 3361, "m1": 2799, "mdmg": 191, "eloop": "Relativistic Light-Cone Preemption", "mloop": "Relativistic Light-Cone Preemption", "tlag": 9497 },
+    { "turn": 8, "start": 22.5, "end": 23.7, "r": 20.05, "e0": 2207, "e1": 1799, "edmg": 106, "m0": 2799, "m1": 2325, "mdmg": 76, "eloop": "Relativistic Light-Cone Preemption", "mloop": null, "tlag": 10005 },
+    { "turn": 9, "start": 23.7, "end": 24.9, "r": 19.57, "e0": 1799, "e1": 1282, "edmg": 133, "m0": 2325, "m1": 1891, "mdmg": 86, "eloop": "Relativistic Light-Cone Preemption", "mloop": "Relativistic Light-Cone Preemption", "tlag": 9765 },
+    { "turn": 10, "start": 24.9, "end": 26.1, "r": 19.28, "e0": 1282, "e1": 823, "edmg": 18, "m0": 1891, "m1": 1419, "mdmg": 151, "eloop": null, "mloop": null, "tlag": 9621 },
+    { "turn": 11, "start": 26.1, "end": 27.3, "r": 20.37, "e0": 823, "e1": 427, "edmg": 52, "m0": 1419, "m1": 1026, "mdmg": 136, "eloop": "Relativistic Light-Cone Preemption", "mloop": "Relativistic Light-Cone Preemption", "tlag": 10167 },
+    { "turn": 12, "start": 27.3, "end": 28.5, "r": 20.06, "e0": 427, "e1": 119, "edmg": 88, "m0": 1026, "m1": 678, "mdmg": 48, "eloop": "Relativistic Light-Cone Preemption", "mloop": null, "tlag": 10008 },
+    { "turn": 13, "start": 28.5, "end": 33.4, "r": 19.29, "e0": 119, "e1": 0, "edmg": 0, "m0": 678, "m1": 418, "mdmg": 144, "eloop": null, "mloop": "Relativistic Light-Cone Preemption", "tlag": 9624, "spotlight": "finisher" }
+  ]
+}
