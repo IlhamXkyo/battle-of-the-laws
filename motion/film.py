@@ -18,11 +18,17 @@ from pathlib import Path
 import numpy as np
 import skia
 
-PLUGIN_ROOT = Path.home() / ".gemini" / "config" / "plugins" / "motionilo"
-if str(PLUGIN_ROOT) not in sys.path:
+PLUGIN_ROOT = Path(os.environ.get("MOTIONILO_ROOT", str(Path.home() / ".gemini" / "config" / "plugins" / "motionilo")))
+if PLUGIN_ROOT.exists() and str(PLUGIN_ROOT) not in sys.path:
     sys.path.insert(0, str(PLUGIN_ROOT))
 
-from engine.studio import animate as an, fx, stage as st
+try:
+    from engine.studio import animate as an, fx, stage as st
+except ImportError as exc:
+    raise SystemExit(
+        "Optional MotionIlo studio modules not found. Set MOTIONILO_ROOT to a valid "
+        "motionilo installation to re-render the video (web simulation requires only a browser/Node.js)."
+    ) from exc
 
 BASE_DIR = Path(__file__).resolve().parent
 EDIT_PATH = BASE_DIR / "edit.json"
@@ -66,23 +72,32 @@ def _load_typeface(candidates: list[str]) -> skia.Typeface:
 
 TF_SANS_BOLD = _load_typeface([
     r"C:\Windows\Fonts\segoeuib.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
     str(PLUGIN_ROOT / "assets" / "fonts" / "Inter-VF.ttf"),
     r"C:\Windows\Fonts\arialbd.ttf",
 ])
 TF_SANS_REG = _load_typeface([
     str(PLUGIN_ROOT / "assets" / "fonts" / "Inter-VF.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
     r"C:\Windows\Fonts\segoeui.ttf",
 ])
 TF_MONO_BOLD = _load_typeface([
     r"C:\Windows\Fonts\consolab.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+    "/System/Library/Fonts/Menlo.ttc",
     r"C:\Windows\Fonts\consola.ttf",
 ])
 TF_MONO_REG = _load_typeface([
     r"C:\Windows\Fonts\consola.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    "/System/Library/Fonts/Menlo.ttc",
     r"C:\Windows\Fonts\consolab.ttf",
 ])
 TF_MATH = _load_typeface([
     r"C:\Windows\Fonts\cambria.ttc",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
     r"C:\Windows\Fonts\segoeui.ttf",
 ])
 

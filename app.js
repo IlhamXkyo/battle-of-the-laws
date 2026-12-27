@@ -631,7 +631,7 @@
       });
 
       if (t < 5.5) {
-        turnEl.textContent = 'Fase 1: Face-Off (16.25 AU)';
+        turnEl.textContent = 'Phase 1: Face-Off (16.25 AU)';
         einEl.textContent = '10,000 EP';
         maxEl.textContent = '10,000 EP';
         evEl.textContent = 'Mercury Budget Locked (2.97 x 10^40 J)';

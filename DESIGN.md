@@ -1,4 +1,4 @@
-# DESIGN.md — Battle of the Laws (Cosmic Physics Tournament)
+# DESIGN.md: Battle of the Laws (Cosmic Physics Tournament)
 
 ## 1. Archetype & Role Calibration
 - **Archetype:** `precision-saas` fused with quantitative scientific telemetry (`[data-archetype="precision-saas"]`).

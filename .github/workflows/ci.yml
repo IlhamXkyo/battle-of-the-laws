@@ -1,0 +1,29 @@
+name: Physics Audit CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify JS syntax
+        run: |
+          node --check app.js
+          node --check engine/scientists.js
+          node --check engine/physics.js
+          node --check engine/tournament.js
+          node --check engine/run_cli.js
+          node --check arena/whiteVoidCanvas.js
+          node --check portraits/wikiPortraits.js
+      - name: Run 200-seed physics conservation audit
+        run: node engine/verify_physics.js

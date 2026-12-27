@@ -2,7 +2,7 @@
 
 An objective physics simulation engine, interactive tournament billboard, persistent White-Void arena visualizer, and 60fps Grand Final motion graphic where 25 historical scientists across 5 physics clans battle inside a closed 50 AU Solar System sandbox using a conserved Planet Mercury mass-energy budget (`2.97 x 10^40 J`, normalized to `10,000 EP`).
 
-![Grand Final Face-Off](motion/out/still_f1_faceoff.png)
+![Grand Final Face-Off](https://github.com/IlhamXkyo/battle-of-the-laws/releases/download/v1.0.0-media/still_f1_faceoff.png)
 
 ## Highlights (Seed #202612)
 
@@ -12,7 +12,7 @@ An objective physics simulation engine, interactive tournament billboard, persis
 - **Conservation Audit:** `0` violations across `302` physics exchanges and `194` triggered loopholes (`108` persistent arena scars)
 - **Full Narrative & Turn-by-Turn Archive:** [BATTLE_LOG_SEED_202612.md](BATTLE_LOG_SEED_202612.md)
 
-![Grand Final Turn 13 Contact Sheet](motion/out/grand_final_seed_202612_contact_sheet.png)
+![Grand Final Turn 13 Contact Sheet](https://github.com/IlhamXkyo/battle-of-the-laws/releases/download/v1.0.0-media/grand_final_seed_202612_contact_sheet.png)
 
 ## Project Structure
 
@@ -23,13 +23,13 @@ An objective physics simulation engine, interactive tournament billboard, persis
 - `engine/run_cli.js` & `engine/verify_physics.js`: Headless Node.js tournament runner and 200-seed conservation/fairness audit suite.
 - `arena/whiteVoidCanvas.js`: Sterile pure white (`#FFFFFF` / `#F8F9FA`) Solar System Aftermath Canvas with spacetime grid warping around gravitational wells, distinct clan scars, 5-stage timeline scrubber (`0..4`), and hover/click scar telemetry inspection.
 - `portraits/wikiPortraits.js`: Batched single-request Wikipedia Action API portrait loader (`origin=*`, `redirects=1`, `sessionStorage` cache) with monogram fallbacks.
-- `motion/`: MotionIlo v5.5 60fps production source for the Grand Final sequence (`film.py`, `audio.py`, `edit.json`, `CREDITS.md`, archival public-domain portraits, and rendered MP4 + inspection stills in `motion/out/`).
+- `motion/`: MotionIlo v5.5 60fps production source for the Grand Final sequence (`film.py`, `audio.py`, `edit.json`, `CREDITS.md`, archival public-domain portraits, rendered MP4 and stills are published under GitHub Releases `v1.0.0-media` to keep the repository lightweight).
 - `BATTLE_LOG_SEED_202612.md`: Complete story summary, 17 preliminary eliminations, Top 8 standings, and turn-by-turn tables for all 7 knockout matches.
 - `DESIGN.md`: Visual tokens, surface polarity, clan chromatic coding, and completion criteria.
 
 ## Grand Final Motion Graphic
 
-- **File:** `motion/out/grand_final_seed_202612.mp4`
+- **Release Asset:** [grand_final_seed_202612.mp4 (v1.0.0-media)](https://github.com/IlhamXkyo/battle-of-the-laws/releases/download/v1.0.0-media/grand_final_seed_202612.mp4)
 - **Specs:** `1920x1080`, `60.0 fps` (`2,280` frames), `38.0s`, `h264 / yuv420p`, `bt709`, stereo AAC 48 kHz (`-13.4 LUFS` integrated, `-0.6 dBTP`)
 - **Re-render:**
   ```powershell
